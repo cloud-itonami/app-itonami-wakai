@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-wakai
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.wakaimutualaid.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-wakai")
+  (:iri-base "https://itonami.cloud/ns/wakai-mutual-aid#")
+
+  (class :wakai-mutual-aid/WakaiMember
+    (:extends [:kotoba/Resource])
+    (:implements [:wakai-mutual-aid/DomainGovernedArtifact])
+    (:primary-key :wakai-mutual-aid/entityId)
+    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/memberName :wakai-mutual-aid/membershipStatus :wakai-mutual-aid/generationTier :wakai-mutual-aid/joinedAt :wakai-mutual-aid/harmonyCompliant])
+    (:invariant "A WakaiMember must satisfy the harmony invariant (harmonyCompliant = true) and cannot hold commercial insurance relationships per Charter §1")
+    (:meaning "governed-entity"))
+
+  (class :wakai-mutual-aid/MutualAidPool
+    (:extends [:kotoba/Resource])
+    (:implements [:wakai-mutual-aid/DomainGovernedArtifact])
+    (:primary-key :wakai-mutual-aid/entityId)
+    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/poolName :wakai-mutual-aid/totalContributed :wakai-mutual-aid/totalDistributed :wakai-mutual-aid/reserveBalance :wakai-mutual-aid/lastUpdated])
+    (:invariant "reserveBalance must never be negative; totalDistributed must never exceed totalContributed plus any approved backstop amounts.")
+    (:meaning "resource-aggregate"))
+
+  (class :wakai-mutual-aid/ContributionAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:wakai-mutual-aid/DomainGovernedArtifact])
+    (:primary-key :wakai-mutual-aid/entityId)
+    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/amount :wakai-mutual-aid/attestedAt :wakai-mutual-aid/verified :wakai-mutual-aid/attestationType])
+    (:invariant "amount must be positive and attestedAt must precede any distribution referencing this contribution.")
+    (:meaning "signed-record"))
+
+  (class :wakai-mutual-aid/DistributionAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:wakai-mutual-aid/DomainGovernedArtifact])
+    (:primary-key :wakai-mutual-aid/entityId)
+    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/amount :wakai-mutual-aid/distributedAt :wakai-mutual-aid/distributionReason :wakai-mutual-aid/approved])
+    (:invariant "approved must be true before distributedAt is set; distributionReason must be a valid enum from the charter-defined categories.")
+    (:meaning "signed-record"))
+
+  (class :wakai-mutual-aid/SilenWakaiReview
+    (:extends [:kotoba/Resource])
+    (:implements [:wakai-mutual-aid/DomainGovernedArtifact])
+    (:primary-key :wakai-mutual-aid/entityId)
+    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/reviewerId :wakai-mutual-aid/reviewDate :wakai-mutual-aid/complianceScore :wakai-mutual-aid/harmonyVerified :wakai-mutual-aid/reviewNotes])
+    (:invariant "complianceScore must be in [0.0, 1.0]; harmonyVerified must be true for the pool to remain in active operational status.")
+    (:meaning "governance-checkpoint"))
+
+  (class :wakai-mutual-aid/PublicFundBackstopRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:wakai-mutual-aid/DomainGovernedArtifact])
+    (:primary-key :wakai-mutual-aid/entityId)
+    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/requestedAmount :wakai-mutual-aid/requestDate :wakai-mutual-aid/status :wakai-mutual-aid/justification])
+    (:invariant "requestedAmount must not exceed the difference between totalDistributed and totalContributed; status transitions are pending → approved|deni")
+    (:meaning "escalation-record"))
+
+  (relation :wakai-mutual-aid/memberContribution
+    (:from :wakai-mutual-aid/WakaiMember)
+    (:to :wakai-mutual-aid/ContributionAttestation)
+    (:foreign-key :wakai-mutual-aid/entityId))
+
+  (relation :wakai-mutual-aid/poolDistribution
+    (:from :wakai-mutual-aid/MutualAidPool)
+    (:to :wakai-mutual-aid/DistributionAttestation)
+    (:foreign-key :wakai-mutual-aid/entityId))
+
+  (relation :wakai-mutual-aid/poolReview
+    (:from :wakai-mutual-aid/MutualAidPool)
+    (:to :wakai-mutual-aid/SilenWakaiReview)
+    (:foreign-key :wakai-mutual-aid/entityId))
+
+  (relation :wakai-mutual-aid/poolBackstopRequest
+    (:from :wakai-mutual-aid/MutualAidPool)
+    (:to :wakai-mutual-aid/PublicFundBackstopRequest)
+    (:foreign-key :wakai-mutual-aid/entityId))
+
+  (relation :wakai-mutual-aid/memberDistribution
+    (:from :wakai-mutual-aid/WakaiMember)
+    (:to :wakai-mutual-aid/DistributionAttestation)
+    (:foreign-key :wakai-mutual-aid/entityId))
+
+  (action :wakai-mutual-aid/register-wakai-member
+    (:target :wakai-mutual-aid/WakaiMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new member into the wakai mutual aid society, validating charter eligibility and setting initial membership status."))
+
+  (action :wakai-mutual-aid/attest-contribution
+    (:target :wakai-mutual-aid/ContributionAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a member's contribution to the mutual aid pool with amount verification and pool balance update."))
+
+  (action :wakai-mutual-aid/approve-distribution
+    (:target :wakai-mutual-aid/DistributionAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a pending distribution from the pool to a member, decrementing reserve balance and enforcing harmony invariant."))
+
+  (action :wakai-mutual-aid/conduct-silen-review
+    (:target :wakai-mutual-aid/SilenWakaiReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates and records a governance review of pool operations against charter compliance and harmony invariants."))
+
+  (action :wakai-mutual-aid/file-backstop-request
+    (:target :wakai-mutual-aid/PublicFundBackstopRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Files a request to the toritate accounting layer for public fund backstop when pool reserves fall below operational threshold."))
+
+)

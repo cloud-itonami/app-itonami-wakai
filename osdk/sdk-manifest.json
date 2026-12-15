@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-wakai-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiWakai",
+  "ontologySha256": "8a3fb47ad474c5cee07460135adefe2c33fea5795901cbea9693c196ad47cff8",
+  "ontologyMetadataSha256": "20759c4e4c9438be331611182357129ec3b0f4ca1bbb6b30746cd58839fa3dbc",
+  "sdkTreeSha256": "d5c610ce62c0d3215436459d9db91e3ff15d5589e4a4ba79f7b8b4ba84d7dd8e",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b5b58fa65057b4db2f30610b22145a2bfd7c4fe524db0cb286923b00af3e04dc"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b4dcbfeea859543a556306cfdcc3e288ffbad40928b8f7a030f7342d198c2b0e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2571aed6672000ad012556f41815df50ad9936ffcd34e3ff9332abf758e6a31d"
+    },
+    {
+      "path": "sdk/ontology/actions/approveDistribution.ts",
+      "sha256": "ab0c282ab1b037f8c3258fd27164ba180b84a9d48474b1a0e833ccf5aacbbf8a"
+    },
+    {
+      "path": "sdk/ontology/actions/attestContribution.ts",
+      "sha256": "955967ea16d0e98ad499bb1a8bee8a05c7cbc5cf1cecd054f3b22da2dfc82a21"
+    },
+    {
+      "path": "sdk/ontology/actions/conductSilenReview.ts",
+      "sha256": "cd0b4bb6c219ad1ff33d9ae2b9e15d80b96ee9480e629c2e6b390e488f2b2331"
+    },
+    {
+      "path": "sdk/ontology/actions/fileBackstopRequest.ts",
+      "sha256": "1d581004043476c173c143ee14f65fc274ffa8cb81a16cb238e47e8f47f3c8ed"
+    },
+    {
+      "path": "sdk/ontology/actions/registerWakaiMember.ts",
+      "sha256": "0c481a9a6efdf3a83a23908586d9ee531abc97836d43189f96c3d78f5c7fe7fb"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b0ea349e7d1e7f7d787218ae96fb91f4319a572cba6467a9cb1cca78886a0aca"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "fb00e8576365cdb56ae4e07d92eed8a86829aa5b05c6b207b14f42ff12d5c9c3"
+    },
+    {
+      "path": "sdk/ontology/objects/ContributionAttestation.ts",
+      "sha256": "b00ae772d18d624e6c1a79d0cebbf215c6e100f5f1dc2e987e566327d3d88fc9"
+    },
+    {
+      "path": "sdk/ontology/objects/DistributionAttestation.ts",
+      "sha256": "64e1ebfda697549ba660b539659c3b0feaa4f79bd22951f29be23a6795306687"
+    },
+    {
+      "path": "sdk/ontology/objects/MutualAidPool.ts",
+      "sha256": "fb307289a5e8b3c4d71a5e9f7ee39989f3373ddf80f12ca5f99bf6d65ed5d5dd"
+    },
+    {
+      "path": "sdk/ontology/objects/PublicFundBackstopRequest.ts",
+      "sha256": "26dd70c3652ba5c2faa57d366954d2cc71aca49559d0b7e9136cf59a04a74d95"
+    },
+    {
+      "path": "sdk/ontology/objects/SilenWakaiReview.ts",
+      "sha256": "f0a8146ae58da253aacfdab6a923bb250562a673d0b7667f11eb6bcc0d6b8bd8"
+    },
+    {
+      "path": "sdk/ontology/objects/WakaiMember.ts",
+      "sha256": "1090c0bcfef3162b06afb9072ecda80ee9b936c6f178f59b3a5fad903374144f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
