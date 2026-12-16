@@ -11,17 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveDistribution {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    amount: {
-      displayName: 'Amount';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    approved: {
-      displayName: 'Approved';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,17 +23,17 @@ export namespace approveDistribution {
       nullable: false;
       type: 'timestamp';
     };
-    distributedAt: {
-      displayName: 'DistributedAt';
+    distributionAmount: {
+      displayName: 'DistributionAmount';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    distributionTimestamp: {
+      displayName: 'DistributionTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    distributionReason: {
-      displayName: 'DistributionReason';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -65,6 +59,24 @@ export namespace approveDistribution {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    recipientMemberId: {
+      displayName: 'RecipientMemberId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -80,18 +92,16 @@ export namespace approveDistribution {
   };
 
   /**
-   * Approves a pending distribution from the pool to a member, decrementing reserve balance and enforcing harmony invariant.
+   * Approves a distribution from the mutual aid pool to a member, validating harmony invariant and pool reserve sufficiency.
    */
   export interface Params {
-    readonly amount: ActionParam.PrimitiveType<'double'>;
-
-    readonly approved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly distributedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly distributionAmount: ActionParam.PrimitiveType<'double'>;
 
-    readonly distributionReason: ActionParam.PrimitiveType<'string'>;
+    readonly distributionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,6 +111,12 @@ export namespace approveDistribution {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly recipientMemberId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
@@ -109,7 +125,7 @@ export namespace approveDistribution {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Approves a pending distribution from the pool to a member, decrementing reserve balance and enforcing harmony invariant.
+     * Approves a distribution from the mutual aid pool to a member, validating harmony invariant and pool reserve sufficiency.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveDistribution.Params,
@@ -124,28 +140,30 @@ export namespace approveDistribution {
 }
 
 /**
- * Approves a pending distribution from the pool to a member, decrementing reserve balance and enforcing harmony invariant.
+ * Approves a distribution from the mutual aid pool to a member, validating harmony invariant and pool reserve sufficiency.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} amount
- * @param {ActionParam.PrimitiveType<"boolean">} [approved]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} distributedAt
- * @param {ActionParam.PrimitiveType<"string">} distributionReason
+ * @param {ActionParam.PrimitiveType<"double">} distributionAmount
+ * @param {ActionParam.PrimitiveType<"timestamp">} distributionTimestamp
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} recipientMemberId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveDistribution extends ActionDefinition<approveDistribution.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveDistribution';
-    description: 'Approves a pending distribution from the pool to a member, decrementing reserve balance and enforcing harmony invariant.';
+    description: 'Approves a distribution from the mutual aid pool to a member, validating harmony invariant and pool reserve sufficiency.';
     displayName: 'Approve Distribution';
     modifiedEntities: {
       DistributionAttestation: {

@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-wakai-v1",
   "ontologyApiName": "cloudItonamiAppItonamiWakai",
-  "ontologySha256": "8a3fb47ad474c5cee07460135adefe2c33fea5795901cbea9693c196ad47cff8",
-  "ontologyMetadataSha256": "20759c4e4c9438be331611182357129ec3b0f4ca1bbb6b30746cd58839fa3dbc",
-  "sdkTreeSha256": "d5c610ce62c0d3215436459d9db91e3ff15d5589e4a4ba79f7b8b4ba84d7dd8e",
-  "fileCount": 19,
+  "ontologySha256": "257333105bec13557dcbb9a2372dd9b314b8503404793e9679dd6fae8adfabc8",
+  "ontologyMetadataSha256": "a45f27af34499d138015a1858d2648a463d87a23e18123f7312d5bf3911ee11a",
+  "sdkTreeSha256": "6d461ca6b782568534c4890a59e1468cf6332edbba9ca3390ddd173afa466a54",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "b4dcbfeea859543a556306cfdcc3e288ffbad40928b8f7a030f7342d198c2b0e"
+      "sha256": "0b3abcf7edd58a9fe35174a7ef212f570106d60ad023487997a433f6d6213679"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/approveDistribution.ts",
-      "sha256": "ab0c282ab1b037f8c3258fd27164ba180b84a9d48474b1a0e833ccf5aacbbf8a"
+      "sha256": "e6fa59c332c26706e7b03940178042501acaa3408a059c394ef858127f478283"
     },
     {
       "path": "sdk/ontology/actions/attestContribution.ts",
-      "sha256": "955967ea16d0e98ad499bb1a8bee8a05c7cbc5cf1cecd054f3b22da2dfc82a21"
+      "sha256": "d078fd99a911800105a054d31dd1e0268a548fbac17fc6bdb833ef8a5900ecfa"
     },
     {
       "path": "sdk/ontology/actions/conductSilenReview.ts",
-      "sha256": "cd0b4bb6c219ad1ff33d9ae2b9e15d80b96ee9480e629c2e6b390e488f2b2331"
+      "sha256": "8c43fa6161dbb925ef7edd3e9a042efb3b8c25c351b42c3fd6adfbf44ad71464"
     },
     {
       "path": "sdk/ontology/actions/fileBackstopRequest.ts",
-      "sha256": "1d581004043476c173c143ee14f65fc274ffa8cb81a16cb238e47e8f47f3c8ed"
+      "sha256": "2c213d884395120dab908bfbed2fde49c08d6ccf92a2897514c56b6001cc5733"
     },
     {
       "path": "sdk/ontology/actions/registerWakaiMember.ts",
-      "sha256": "0c481a9a6efdf3a83a23908586d9ee531abc97836d43189f96c3d78f5c7fe7fb"
+      "sha256": "83d8c974deaf063a97c98499108e0d646e292ab9c760ba94313027bfad92e201"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "b0ea349e7d1e7f7d787218ae96fb91f4319a572cba6467a9cb1cca78886a0aca"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "fb00e8576365cdb56ae4e07d92eed8a86829aa5b05c6b207b14f42ff12d5c9c3"
+      "sha256": "6aeb7c30d97bc0a8d57c5d55131ae1b63d6c9f2ce01355b5202684a4222a0f16"
     },
     {
       "path": "sdk/ontology/objects/ContributionAttestation.ts",
-      "sha256": "b00ae772d18d624e6c1a79d0cebbf215c6e100f5f1dc2e987e566327d3d88fc9"
+      "sha256": "d5e4d2620295084b737db4aa5782fde5c500dfb39b0a320a8aa96c861ae107c4"
     },
     {
       "path": "sdk/ontology/objects/DistributionAttestation.ts",
-      "sha256": "64e1ebfda697549ba660b539659c3b0feaa4f79bd22951f29be23a6795306687"
+      "sha256": "33eb65deb8b922be59f7fa7cbe156d7524c22ae4878239cf916f824079d9a233"
     },
     {
       "path": "sdk/ontology/objects/MutualAidPool.ts",
-      "sha256": "fb307289a5e8b3c4d71a5e9f7ee39989f3373ddf80f12ca5f99bf6d65ed5d5dd"
+      "sha256": "7b35ae9e6c42ca2867aa85ff01350d482c789156fe368ab9b7bdc02b2019ea4b"
     },
     {
       "path": "sdk/ontology/objects/PublicFundBackstopRequest.ts",
-      "sha256": "26dd70c3652ba5c2faa57d366954d2cc71aca49559d0b7e9136cf59a04a74d95"
+      "sha256": "943ae742df22c0a99f022bac769cbd7bbdbe6524fe7a35bac1ae245e8e3f1cec"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "21cec54ba9e459416da21a9685f43e29ace17485e5b219c45970227f4c850857"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "3ab11f7d2f57a2d9b52cac8e4aab222b6a2ad3ed2e03f061d760ee527cbb8d1b"
     },
     {
       "path": "sdk/ontology/objects/SilenWakaiReview.ts",
-      "sha256": "f0a8146ae58da253aacfdab6a923bb250562a673d0b7667f11eb6bcc0d6b8bd8"
+      "sha256": "fbf27d39b25a80e9b357d1d240a4f92e210e736330f44de868d7dd7d6dac99de"
     },
     {
       "path": "sdk/ontology/objects/WakaiMember.ts",
-      "sha256": "1090c0bcfef3162b06afb9072ecda80ee9b936c6f178f59b3a5fad903374144f"
+      "sha256": "e2455904db78cee01de7adb42b6733f215da4a6aa3961a547eb7adea55411bcf"
     },
     {
       "path": "sdk/ontology/queries.ts",

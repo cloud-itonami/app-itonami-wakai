@@ -18,20 +18,22 @@ import type {
 
 export namespace DistributionAttestation {
   export type PropertyKeys =
-    | 'amount'
-    | 'approved'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'distributedAt'
-    | 'distributionReason'
+    | 'distributionAmount'
+    | 'distributionTimestamp'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'recipientMemberId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly receivingMember: $SingleLinkAccessor<WakaiMember>;
+    readonly recipientMember: $SingleLinkAccessor<WakaiMember>;
     readonly sourcePool: $SingleLinkAccessor<MutualAidPool>;
   }
 
@@ -39,15 +41,9 @@ export namespace DistributionAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'Amount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly amount: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Approved'
-     */
-    readonly approved: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +53,15 @@ export namespace DistributionAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'DistributedAt'
+     *   display name: 'DistributionAmount'
      */
-    readonly distributedAt: $PropType['timestamp'] | undefined;
+    readonly distributionAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DistributionReason'
+     *   display name: 'DistributionTimestamp'
      */
-    readonly distributionReason: $PropType['string'] | undefined;
+    readonly distributionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -90,6 +86,24 @@ export namespace DistributionAttestation {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecipientMemberId'
+     */
+    readonly recipientMemberId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +146,7 @@ export interface DistributionAttestation extends $ObjectTypeDefinition {
     strictProps: DistributionAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DistributionAttestation';
-    description: 'A signed attestation record documenting a distribution from the mutual aid pool to a member.';
+    description: 'A signed attestation record documenting a distribution from the mutual aid pool to a member in need.';
     displayName: 'Distribution Attestation';
     icon: {
       type: 'blueprint';
@@ -141,13 +155,13 @@ export interface DistributionAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      receivingMember: $ObjectMetadata.Link<WakaiMember, false>;
+      recipientMember: $ObjectMetadata.Link<WakaiMember, false>;
       sourcePool: $ObjectMetadata.Link<MutualAidPool, false>;
     };
     pluralDisplayName: '';
@@ -157,15 +171,9 @@ export interface DistributionAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Amount'
+       *   display name: 'CanonicalTargetId'
        */
-      amount: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Approved'
-       */
-      approved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,15 +183,15 @@ export interface DistributionAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DistributedAt'
+       *   display name: 'DistributionAmount'
        */
-      distributedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      distributionAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DistributionReason'
+       *   display name: 'DistributionTimestamp'
        */
-      distributionReason: $PropertyDef<'string', 'nullable', 'single'>;
+      distributionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,6 +216,24 @@ export interface DistributionAttestation extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecipientMemberId'
+       */
+      recipientMemberId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

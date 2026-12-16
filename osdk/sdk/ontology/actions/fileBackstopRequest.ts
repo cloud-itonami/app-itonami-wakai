@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace fileBackstopRequest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    approvalStatus: {
+      displayName: 'ApprovalStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,17 +53,17 @@ export namespace fileBackstopRequest {
       nullable: false;
       type: 'string';
     };
-    justification: {
-      displayName: 'Justification';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    requestDate: {
-      displayName: 'RequestDate';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
     requestedAmount: {
       displayName: 'RequestedAmount';
@@ -59,11 +71,17 @@ export namespace fileBackstopRequest {
       nullable: false;
       type: 'double';
     };
-    status: {
-      displayName: 'Status';
+    requestingPoolId: {
+      displayName: 'RequestingPoolId';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    requestTimestamp: {
+      displayName: 'RequestTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,13 @@ export namespace fileBackstopRequest {
   };
 
   /**
-   * Files a request to the toritate accounting layer for public fund backstop when pool reserves fall below operational threshold.
+   * Files a request to the Public Fund (toritate) for backstop coverage when the mutual aid pool reserves are insufficient.
    */
   export interface Params {
+    readonly approvalStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +115,15 @@ export namespace fileBackstopRequest {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly justification?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requestDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly requestedAmount: ActionParam.PrimitiveType<'double'>;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly requestingPoolId: ActionParam.PrimitiveType<'string'>;
+
+    readonly requestTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace fileBackstopRequest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Files a request to the toritate accounting layer for public fund backstop when pool reserves fall below operational threshold.
+     * Files a request to the Public Fund (toritate) for backstop coverage when the mutual aid pool reserves are insufficient.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: fileBackstopRequest.Params,
@@ -124,28 +148,31 @@ export namespace fileBackstopRequest {
 }
 
 /**
- * Files a request to the toritate accounting layer for public fund backstop when pool reserves fall below operational threshold.
+ * Files a request to the Public Fund (toritate) for backstop coverage when the mutual aid pool reserves are insufficient.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [approvalStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [justification]
- * @param {ActionParam.PrimitiveType<"timestamp">} requestDate
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} requestedAmount
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"string">} requestingPoolId
+ * @param {ActionParam.PrimitiveType<"timestamp">} requestTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface fileBackstopRequest extends ActionDefinition<fileBackstopRequest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'fileBackstopRequest';
-    description: 'Files a request to the toritate accounting layer for public fund backstop when pool reserves fall below operational threshold.';
+    description: 'Files a request to the Public Fund (toritate) for backstop coverage when the mutual aid pool reserves are insufficient.';
     displayName: 'File Backstop Request';
     modifiedEntities: {
       PublicFundBackstopRequest: {

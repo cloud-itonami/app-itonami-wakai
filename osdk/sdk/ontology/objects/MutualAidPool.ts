@@ -2,8 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DistributionAttestation } from './DistributionAttestation.js';
-import type { SilenWakaiReview } from './SilenWakaiReview.js';
 import type { PublicFundBackstopRequest } from './PublicFundBackstopRequest.js';
+import type { SilenWakaiReview } from './SilenWakaiReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,14 +19,17 @@ import type {
 
 export namespace MutualAidPool {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastUpdated'
+    | 'harmonyInvariantSatisfied'
+    | 'ontologyVerificationState'
     | 'poolName'
-    | 'reserveBalance'
+    | 'poolStateReportTimestamp'
+    | 'repositoryAnchorId'
     | 'totalContributed'
     | 'totalDistributed'
     | 'updatedAt'
@@ -35,10 +38,16 @@ export namespace MutualAidPool {
   export interface Links {
     readonly backstopRequests: PublicFundBackstopRequest.ObjectSet;
     readonly distributions: DistributionAttestation.ObjectSet;
-    readonly reviews: SilenWakaiReview.ObjectSet;
+    readonly reviewingRecord: $SingleLinkAccessor<SilenWakaiReview>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,9 +81,15 @@ export namespace MutualAidPool {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'HarmonyInvariantSatisfied'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly harmonyInvariantSatisfied: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,9 +99,15 @@ export namespace MutualAidPool {
     /**
      *   property status: active
      *
-     *   display name: 'ReserveBalance'
+     *   display name: 'PoolStateReportTimestamp'
      */
-    readonly reserveBalance: $PropType['double'] | undefined;
+    readonly poolStateReportTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +162,7 @@ export interface MutualAidPool extends $ObjectTypeDefinition {
     strictProps: MutualAidPool.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MutualAidPool';
-    description: 'The solidarity pooling fund that aggregates member contributions and governs distribution per Charter §1.7.';
+    description: 'The solidarity pooling fund aggregating member contributions per Charter §1.7, complementing Public Fund member-to-member flow.';
     displayName: 'Mutual Aid Pool';
     icon: {
       type: 'blueprint';
@@ -150,20 +171,26 @@ export interface MutualAidPool extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       backstopRequests: $ObjectMetadata.Link<PublicFundBackstopRequest, true>;
       distributions: $ObjectMetadata.Link<DistributionAttestation, true>;
-      reviews: $ObjectMetadata.Link<SilenWakaiReview, true>;
+      reviewingRecord: $ObjectMetadata.Link<SilenWakaiReview, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +224,15 @@ export interface MutualAidPool extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'HarmonyInvariantSatisfied'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      harmonyInvariantSatisfied: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +242,15 @@ export interface MutualAidPool extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReserveBalance'
+       *   display name: 'PoolStateReportTimestamp'
        */
-      reserveBalance: $PropertyDef<'double', 'nullable', 'single'>;
+      poolStateReportTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

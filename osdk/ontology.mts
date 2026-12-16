@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-wakai under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,45 +128,24 @@ export const objWakaiMember = defineObject({
   apiName: "WakaiMember",
   displayName: "Wakai Member",
   pluralDisplayName: "Wakai Members",
-  description: "A registered member of the wakai religious-corp mutual aid society, governed by Charter §1.7 anti-individualism and multi-generation harmony invariants.",
+  description: "A registered member of the wakai mutual aid society, bound by Charter §1.7 anti-individualism and multi-generation harmony invariants.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     memberName: str(),
-    membershipStatus: str(),
-    generationTier: int(),
-    joinedAt: ts(),
-    harmonyCompliant: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMutualAidPool = defineObject({
-  apiName: "MutualAidPool",
-  displayName: "Mutual Aid Pool",
-  pluralDisplayName: "Mutual Aid Pools",
-  description: "The solidarity pooling fund that aggregates member contributions and governs distribution per Charter §1.7.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    poolName: str(),
-    totalContributed: dbl(),
-    totalDistributed: dbl(),
-    reserveBalance: dbl(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    registrationDate: ts(),
+    membershipTier: str(),
+    activeStatus: bool(),
+    contributionEligible: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,20 +155,49 @@ export const objContributionAttestation = defineObject({
   apiName: "ContributionAttestation",
   displayName: "Contribution Attestation",
   pluralDisplayName: "Contribution Attestations",
-  description: "A signed attestation record documenting a member's contribution to the mutual aid pool.",
+  description: "A signed attestation record documenting a member's contribution to the mutual aid pool, validated via SHA-256 digest binding.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    amount: dbl(),
-    attestedAt: ts(),
-    verified: bool(),
-    attestationType: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    contributingMemberId: str(),
+    contributionAmount: dbl(),
+    attestationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMutualAidPool = defineObject({
+  apiName: "MutualAidPool",
+  displayName: "Mutual Aid Pool",
+  pluralDisplayName: "Mutual Aid Pools",
+  description: "The solidarity pooling fund aggregating member contributions per Charter §1.7, complementing Public Fund member-to-member flow.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    poolName: str(),
+    totalContributed: dbl(),
+    totalDistributed: dbl(),
+    poolStateReportTimestamp: ts(),
+    harmonyInvariantSatisfied: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -155,44 +207,22 @@ export const objDistributionAttestation = defineObject({
   apiName: "DistributionAttestation",
   displayName: "Distribution Attestation",
   pluralDisplayName: "Distribution Attestations",
-  description: "A signed attestation record documenting a distribution from the mutual aid pool to a member.",
+  description: "A signed attestation record documenting a distribution from the mutual aid pool to a member in need.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    amount: dbl(),
-    distributedAt: ts(),
-    distributionReason: str(),
-    approved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSilenWakaiReview = defineObject({
-  apiName: "SilenWakaiReview",
-  displayName: "Silen Wakai Review",
-  pluralDisplayName: "Silen Wakai Reviews",
-  description: "A governance review record for pool operations, ensuring charter compliance and harmony invariant adherence.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    reviewerId: str(),
-    reviewDate: ts(),
-    complianceScore: dbl(),
-    harmonyVerified: bool(),
-    reviewNotes: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    recipientMemberId: str(),
+    distributionAmount: dbl(),
+    distributionTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,27 +232,56 @@ export const objPublicFundBackstopRequest = defineObject({
   apiName: "PublicFundBackstopRequest",
   displayName: "Public Fund Backstop Request",
   pluralDisplayName: "Public Fund Backstop Requests",
-  description: "A request from the wakai pool to the toritate accounting layer for public fund backstop when pool reserves are insufficient.",
+  description: "A request from the wakai mutual aid pool to the Public Fund (toritate) for backstop coverage when pool reserves are insufficient.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    requestingPoolId: str(),
     requestedAmount: dbl(),
-    requestDate: ts(),
-    status: str(),
-    justification: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    requestTimestamp: ts(),
+    approvalStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkMemberContribution = defineLink({
-  apiName: "memberContribution",
+export const objSilenWakaiReview = defineObject({
+  apiName: "SilenWakaiReview",
+  displayName: "Silen Wakai Review",
+  pluralDisplayName: "Silen Wakai Reviews",
+  description: "A governance review record conducted by the silen (elder council) to validate mutual aid operations and harmony invariant compliance.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    reviewerId: str(),
+    reviewTimestamp: ts(),
+    reviewOutcome: str(),
+    harmonyInvariantSatisfied: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkMemberContributionAttestation = defineLink({
+  apiName: "memberContributionAttestation",
   one: {
     object: objWakaiMember,
     metadata: {
@@ -244,8 +303,8 @@ export const linkMemberContribution = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPoolDistribution = defineLink({
-  apiName: "poolDistribution",
+export const linkPoolDistributionAttestation = defineLink({
+  apiName: "poolDistributionAttestation",
   one: {
     object: objMutualAidPool,
     metadata: {
@@ -261,29 +320,6 @@ export const linkPoolDistribution = defineLink({
       apiName: "sourcePool",
       displayName: "sourcePool",
       pluralDisplayName: "sourcePool",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkPoolReview = defineLink({
-  apiName: "poolReview",
-  one: {
-    object: objMutualAidPool,
-    metadata: {
-      apiName: "reviews",
-      displayName: "reviews",
-      pluralDisplayName: "reviews",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSilenWakaiReview,
-    metadata: {
-      apiName: "reviewedPool",
-      displayName: "reviewedPool",
-      pluralDisplayName: "reviewedPool",
       visibility: "NORMAL",
     },
   },
@@ -313,8 +349,31 @@ export const linkPoolBackstopRequest = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMemberDistribution = defineLink({
-  apiName: "memberDistribution",
+export const linkReviewCoversPool = defineLink({
+  apiName: "reviewCoversPool",
+  one: {
+    object: objSilenWakaiReview,
+    metadata: {
+      apiName: "reviewedPools",
+      displayName: "reviewedPools",
+      pluralDisplayName: "reviewedPools",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMutualAidPool,
+    metadata: {
+      apiName: "reviewingRecord",
+      displayName: "reviewingRecord",
+      pluralDisplayName: "reviewingRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkMemberReceivesDistribution = defineLink({
+  apiName: "memberReceivesDistribution",
   one: {
     object: objWakaiMember,
     metadata: {
@@ -327,26 +386,72 @@ export const linkMemberDistribution = defineLink({
   toMany: {
     object: objDistributionAttestation,
     metadata: {
-      apiName: "receivingMember",
-      displayName: "receivingMember",
-      pluralDisplayName: "receivingMember",
+      apiName: "recipientMember",
+      displayName: "recipientMember",
+      pluralDisplayName: "recipientMember",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "wakaiMutualAidToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "wakaiMutualAidGovernedRecords",
+      displayName: "wakaiMutualAidGovernedRecords",
+      pluralDisplayName: "wakaiMutualAidGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWakaiMember,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "wakaiMutualAidToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "wakaiMutualAidDomainItems",
+      displayName: "wakaiMutualAidDomainItems",
+      pluralDisplayName: "wakaiMutualAidDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWakaiMember,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterWakaiMember = defineCreateObjectAction({
   objectType: objWakaiMember,
   apiName: "register-wakai-member",
   displayName: "Register Wakai Member",
-  description: "Registers a new member into the wakai mutual aid society, validating charter eligibility and setting initial membership status.",
+  description: "Registers a new member into the wakai mutual aid society, establishing membership tier and contribution eligibility per Charter §1.7.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     memberName: reqStr(),
-    membershipStatus: reqStr(),
-    generationTier: reqInt(),
+    registrationDate: reqTs(),
+    membershipTier: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -359,13 +464,13 @@ export const actionAttestContribution = defineCreateObjectAction({
   objectType: objContributionAttestation,
   apiName: "attest-contribution",
   displayName: "Attest Contribution",
-  description: "Records a member's contribution to the mutual aid pool with amount verification and pool balance update.",
+  description: "Records a member's contribution to the mutual aid pool with SHA-256 validation digest binding and governed execution mode.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    amount: reqDbl(),
-    attestedAt: reqTs(),
-    verified: reqBool(),
+    contributingMemberId: reqStr(),
+    contributionAmount: reqDbl(),
+    attestationTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -378,32 +483,13 @@ export const actionApproveDistribution = defineCreateObjectAction({
   objectType: objDistributionAttestation,
   apiName: "approve-distribution",
   displayName: "Approve Distribution",
-  description: "Approves a pending distribution from the pool to a member, decrementing reserve balance and enforcing harmony invariant.",
+  description: "Approves a distribution from the mutual aid pool to a member, validating harmony invariant and pool reserve sufficiency.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    amount: reqDbl(),
-    distributedAt: reqTs(),
-    distributionReason: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionConductSilenReview = defineCreateObjectAction({
-  objectType: objSilenWakaiReview,
-  apiName: "conduct-silen-review",
-  displayName: "Conduct Silen Wakai Review",
-  description: "Initiates and records a governance review of pool operations against charter compliance and harmony invariants.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    reviewerId: reqStr(),
-    reviewDate: reqTs(),
-    complianceScore: reqDbl(),
+    recipientMemberId: reqStr(),
+    distributionAmount: reqDbl(),
+    distributionTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -416,13 +502,32 @@ export const actionFileBackstopRequest = defineCreateObjectAction({
   objectType: objPublicFundBackstopRequest,
   apiName: "file-backstop-request",
   displayName: "File Backstop Request",
-  description: "Files a request to the toritate accounting layer for public fund backstop when pool reserves fall below operational threshold.",
+  description: "Files a request to the Public Fund (toritate) for backstop coverage when the mutual aid pool reserves are insufficient.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    requestingPoolId: reqStr(),
     requestedAmount: reqDbl(),
-    requestDate: reqTs(),
-    status: reqStr(),
+    requestTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionConductSilenReview = defineCreateObjectAction({
+  objectType: objSilenWakaiReview,
+  apiName: "conduct-silen-review",
+  displayName: "Conduct Silen Review",
+  description: "Initiates a governance review by the silen elder council to validate mutual aid operations and harmony invariant compliance.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    reviewerId: reqStr(),
+    reviewTimestamp: reqTs(),
+    reviewOutcome: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -11,6 +11,24 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerWakaiMember {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activeStatus: {
+      displayName: 'ActiveStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contributionEligible: {
+      displayName: 'ContributionEligible';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,29 +53,11 @@ export namespace registerWakaiMember {
       nullable: false;
       type: 'string';
     };
-    generationTier: {
-      displayName: 'GenerationTier';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    harmonyCompliant: {
-      displayName: 'HarmonyCompliant';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    joinedAt: {
-      displayName: 'JoinedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     memberName: {
       displayName: 'MemberName';
@@ -65,10 +65,28 @@ export namespace registerWakaiMember {
       nullable: false;
       type: 'string';
     };
-    membershipStatus: {
-      displayName: 'MembershipStatus';
+    membershipTier: {
+      displayName: 'MembershipTier';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registrationDate: {
+      displayName: 'RegistrationDate';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,9 +104,15 @@ export namespace registerWakaiMember {
   };
 
   /**
-   * Registers a new member into the wakai mutual aid society, validating charter eligibility and setting initial membership status.
+   * Registers a new member into the wakai mutual aid society, establishing membership tier and contribution eligibility per Charter §1.7.
    */
   export interface Params {
+    readonly activeStatus?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contributionEligible?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,17 +121,17 @@ export namespace registerWakaiMember {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generationTier: ActionParam.PrimitiveType<'integer'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
-
-    readonly harmonyCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly joinedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly memberName: ActionParam.PrimitiveType<'string'>;
 
-    readonly membershipStatus: ActionParam.PrimitiveType<'string'>;
+    readonly membershipTier: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registrationDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerWakaiMember {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new member into the wakai mutual aid society, validating charter eligibility and setting initial membership status.
+     * Registers a new member into the wakai mutual aid society, establishing membership tier and contribution eligibility per Charter §1.7.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerWakaiMember.Params,
@@ -132,29 +156,32 @@ export namespace registerWakaiMember {
 }
 
 /**
- * Registers a new member into the wakai mutual aid society, validating charter eligibility and setting initial membership status.
+ * Registers a new member into the wakai mutual aid society, establishing membership tier and contribution eligibility per Charter §1.7.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [activeStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [contributionEligible]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} generationTier
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [harmonyCompliant]
- * @param {ActionParam.PrimitiveType<"timestamp">} [joinedAt]
  * @param {ActionParam.PrimitiveType<"string">} memberName
- * @param {ActionParam.PrimitiveType<"string">} membershipStatus
+ * @param {ActionParam.PrimitiveType<"string">} membershipTier
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registrationDate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerWakaiMember extends ActionDefinition<registerWakaiMember.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerWakaiMember';
-    description: 'Registers a new member into the wakai mutual aid society, validating charter eligibility and setting initial membership status.';
+    description: 'Registers a new member into the wakai mutual aid society, establishing membership tier and contribution eligibility per Charter §1.7.';
     displayName: 'Register Wakai Member';
     modifiedEntities: {
       WakaiMember: {

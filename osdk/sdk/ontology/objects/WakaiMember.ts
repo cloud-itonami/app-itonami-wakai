@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ContributionAttestation } from './ContributionAttestation.js';
 import type { DistributionAttestation } from './DistributionAttestation.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +20,48 @@ import type {
 
 export namespace WakaiMember {
   export type PropertyKeys =
+    | 'activeStatus'
+    | 'canonicalTargetId'
+    | 'contributionEligible'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generationTier'
     | 'governanceStatus'
-    | 'harmonyCompliant'
-    | 'joinedAt'
     | 'memberName'
-    | 'membershipStatus'
+    | 'membershipTier'
+    | 'ontologyVerificationState'
+    | 'registrationDate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly contributions: ContributionAttestation.ObjectSet;
     readonly receivedDistributions: DistributionAttestation.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActiveStatus'
+     */
+    readonly activeStatus: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContributionEligible'
+     */
+    readonly contributionEligible: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -64,27 +89,9 @@ export namespace WakaiMember {
     /**
      *   property status: active
      *
-     *   display name: 'GenerationTier'
-     */
-    readonly generationTier: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'HarmonyCompliant'
-     */
-    readonly harmonyCompliant: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'JoinedAt'
-     */
-    readonly joinedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +101,27 @@ export namespace WakaiMember {
     /**
      *   property status: active
      *
-     *   display name: 'MembershipStatus'
+     *   display name: 'MembershipTier'
      */
-    readonly membershipStatus: $PropType['string'] | undefined;
+    readonly membershipTier: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationDate'
+     */
+    readonly registrationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +164,7 @@ export interface WakaiMember extends $ObjectTypeDefinition {
     strictProps: WakaiMember.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WakaiMember';
-    description: 'A registered member of the wakai religious-corp mutual aid society, governed by Charter §1.7 anti-individualism and multi-generation harmony invariants.';
+    description: 'A registered member of the wakai mutual aid society, bound by Charter §1.7 anti-individualism and multi-generation harmony invariants.';
     displayName: 'Wakai Member';
     icon: {
       type: 'blueprint';
@@ -148,19 +173,39 @@ export interface WakaiMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       contributions: $ObjectMetadata.Link<ContributionAttestation, true>;
       receivedDistributions: $ObjectMetadata.Link<DistributionAttestation, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActiveStatus'
+       */
+      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContributionEligible'
+       */
+      contributionEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,27 +233,9 @@ export interface WakaiMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GenerationTier'
-       */
-      generationTier: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'HarmonyCompliant'
-       */
-      harmonyCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'JoinedAt'
-       */
-      joinedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +245,27 @@ export interface WakaiMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MembershipStatus'
+       *   display name: 'MembershipTier'
        */
-      membershipStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      membershipTier: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationDate'
+       */
+      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

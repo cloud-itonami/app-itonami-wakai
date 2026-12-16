@@ -17,15 +17,18 @@ import type {
 
 export namespace PublicFundBackstopRequest {
   export type PropertyKeys =
+    | 'approvalStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'justification'
-    | 'requestDate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'requestedAmount'
-    | 'status'
+    | 'requestingPoolId'
+    | 'requestTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +37,18 @@ export namespace PublicFundBackstopRequest {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovalStatus'
+     */
+    readonly approvalStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +82,15 @@ export namespace PublicFundBackstopRequest {
     /**
      *   property status: active
      *
-     *   display name: 'Justification'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly justification: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +100,15 @@ export namespace PublicFundBackstopRequest {
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RequestingPoolId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly requestingPoolId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequestTimestamp'
+     */
+    readonly requestTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface PublicFundBackstopRequest extends $ObjectTypeDefinition {
     strictProps: PublicFundBackstopRequest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PublicFundBackstopRequest';
-    description: 'A request from the wakai pool to the toritate accounting layer for public fund backstop when pool reserves are insufficient.';
+    description: 'A request from the wakai mutual aid pool to the Public Fund (toritate) for backstop coverage when pool reserves are insufficient.';
     displayName: 'Public Fund Backstop Request';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface PublicFundBackstopRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       requestingPool: $ObjectMetadata.Link<MutualAidPool, false>;
@@ -151,6 +172,18 @@ export interface PublicFundBackstopRequest extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovalStatus'
+       */
+      approvalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +217,15 @@ export interface PublicFundBackstopRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Justification'
+       *   display name: 'OntologyVerificationState'
        */
-      justification: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +235,15 @@ export interface PublicFundBackstopRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RequestingPoolId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      requestingPoolId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequestTimestamp'
+       */
+      requestTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

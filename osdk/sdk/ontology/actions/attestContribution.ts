@@ -11,23 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace attestContribution {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    amount: {
-      displayName: 'Amount';
+    attestationTimestamp: {
+      displayName: 'AttestationTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'timestamp';
     };
-    attestationType: {
-      displayName: 'AttestationType';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    attestedAt: {
-      displayName: 'AttestedAt';
+    contributingMemberId: {
+      displayName: 'ContributingMemberId';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
+    };
+    contributionAmount: {
+      displayName: 'ContributionAmount';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,6 +65,18 @@ export namespace attestContribution {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -71,23 +89,19 @@ export namespace attestContribution {
       nullable: false;
       type: 'string';
     };
-    verified: {
-      displayName: 'Verified';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
   };
 
   /**
-   * Records a member's contribution to the mutual aid pool with amount verification and pool balance update.
+   * Records a member's contribution to the mutual aid pool with SHA-256 validation digest binding and governed execution mode.
    */
   export interface Params {
-    readonly amount: ActionParam.PrimitiveType<'double'>;
+    readonly attestationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly attestationType?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly attestedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly contributingMemberId: ActionParam.PrimitiveType<'string'>;
+
+    readonly contributionAmount: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,17 +113,19 @@ export namespace attestContribution {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verified: ActionParam.PrimitiveType<'boolean'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a member's contribution to the mutual aid pool with amount verification and pool balance update.
+     * Records a member's contribution to the mutual aid pool with SHA-256 validation digest binding and governed execution mode.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: attestContribution.Params,
@@ -124,28 +140,30 @@ export namespace attestContribution {
 }
 
 /**
- * Records a member's contribution to the mutual aid pool with amount verification and pool balance update.
+ * Records a member's contribution to the mutual aid pool with SHA-256 validation digest binding and governed execution mode.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} amount
- * @param {ActionParam.PrimitiveType<"string">} [attestationType]
- * @param {ActionParam.PrimitiveType<"timestamp">} attestedAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} attestationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} contributingMemberId
+ * @param {ActionParam.PrimitiveType<"double">} contributionAmount
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} verified
  */
 export interface attestContribution extends ActionDefinition<attestContribution.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'attestContribution';
-    description: "Records a member's contribution to the mutual aid pool with amount verification and pool balance update.";
+    description: "Records a member's contribution to the mutual aid pool with SHA-256 validation digest binding and governed execution mode.";
     displayName: 'Attest Contribution';
     modifiedEntities: {
       ContributionAttestation: {
