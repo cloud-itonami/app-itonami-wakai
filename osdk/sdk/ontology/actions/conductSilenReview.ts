@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace conductSilenReview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    complianceScore: {
-      displayName: 'ComplianceScore';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,17 +47,23 @@ export namespace conductSilenReview {
       nullable: false;
       type: 'string';
     };
-    harmonyVerified: {
-      displayName: 'HarmonyVerified';
+    harmonyInvariantSatisfied: {
+      displayName: 'HarmonyInvariantSatisfied';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    reviewDate: {
-      displayName: 'ReviewDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     reviewerId: {
       displayName: 'ReviewerId';
@@ -65,11 +71,17 @@ export namespace conductSilenReview {
       nullable: false;
       type: 'string';
     };
-    reviewNotes: {
-      displayName: 'ReviewNotes';
+    reviewOutcome: {
+      displayName: 'ReviewOutcome';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
+    };
+    reviewTimestamp: {
+      displayName: 'ReviewTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +98,10 @@ export namespace conductSilenReview {
   };
 
   /**
-   * Initiates and records a governance review of pool operations against charter compliance and harmony invariants.
+   * Initiates a governance review by the silen elder council to validate mutual aid operations and harmony invariant compliance.
    */
   export interface Params {
-    readonly complianceScore: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +113,17 @@ export namespace conductSilenReview {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly harmonyVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly harmonyInvariantSatisfied?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly reviewDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly reviewerId: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewNotes?: ActionParam.PrimitiveType<'string'> | null;
+    readonly reviewOutcome: ActionParam.PrimitiveType<'string'>;
+
+    readonly reviewTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace conductSilenReview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates and records a governance review of pool operations against charter compliance and harmony invariants.
+     * Initiates a governance review by the silen elder council to validate mutual aid operations and harmony invariant compliance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: conductSilenReview.Params,
@@ -132,30 +148,32 @@ export namespace conductSilenReview {
 }
 
 /**
- * Initiates and records a governance review of pool operations against charter compliance and harmony invariants.
+ * Initiates a governance review by the silen elder council to validate mutual aid operations and harmony invariant compliance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} complianceScore
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [harmonyVerified]
- * @param {ActionParam.PrimitiveType<"timestamp">} reviewDate
+ * @param {ActionParam.PrimitiveType<"boolean">} [harmonyInvariantSatisfied]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} reviewerId
- * @param {ActionParam.PrimitiveType<"string">} [reviewNotes]
+ * @param {ActionParam.PrimitiveType<"string">} reviewOutcome
+ * @param {ActionParam.PrimitiveType<"timestamp">} reviewTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface conductSilenReview extends ActionDefinition<conductSilenReview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'conductSilenReview';
-    description: 'Initiates and records a governance review of pool operations against charter compliance and harmony invariants.';
-    displayName: 'Conduct Silen Wakai Review';
+    description: 'Initiates a governance review by the silen elder council to validate mutual aid operations and harmony invariant compliance.';
+    displayName: 'Conduct Silen Review';
     modifiedEntities: {
       SilenWakaiReview: {
         created: true;

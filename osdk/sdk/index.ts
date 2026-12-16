@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   ContributionAttestation,
   DistributionAttestation,
+  RepositoryAnchor,
   MutualAidPool,
+  SekaiShushuDomain,
   PublicFundBackstopRequest,
   SilenWakaiReview,
   WakaiMember,

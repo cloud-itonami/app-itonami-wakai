@@ -17,30 +17,32 @@ import type {
 
 export namespace SilenWakaiReview {
   export type PropertyKeys =
-    | 'complianceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'harmonyVerified'
-    | 'reviewDate'
+    | 'harmonyInvariantSatisfied'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'reviewerId'
-    | 'reviewNotes'
+    | 'reviewOutcome'
+    | 'reviewTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly reviewedPool: $SingleLinkAccessor<MutualAidPool>;
+    readonly reviewedPools: MutualAidPool.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +76,21 @@ export namespace SilenWakaiReview {
     /**
      *   property status: active
      *
-     *   display name: 'HarmonyVerified'
+     *   display name: 'HarmonyInvariantSatisfied'
      */
-    readonly harmonyVerified: $PropType['boolean'] | undefined;
+    readonly harmonyInvariantSatisfied: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reviewDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +100,15 @@ export namespace SilenWakaiReview {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewNotes'
+     *   display name: 'ReviewOutcome'
      */
-    readonly reviewNotes: $PropType['string'] | undefined;
+    readonly reviewOutcome: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewTimestamp'
+     */
+    readonly reviewTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface SilenWakaiReview extends $ObjectTypeDefinition {
     strictProps: SilenWakaiReview.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SilenWakaiReview';
-    description: 'A governance review record for pool operations, ensuring charter compliance and harmony invariant adherence.';
+    description: 'A governance review record conducted by the silen (elder council) to validate mutual aid operations and harmony invariant compliance.';
     displayName: 'Silen Wakai Review';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface SilenWakaiReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reviewedPool: $ObjectMetadata.Link<MutualAidPool, false>;
+      reviewedPools: $ObjectMetadata.Link<MutualAidPool, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,9 @@ export interface SilenWakaiReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +211,21 @@ export interface SilenWakaiReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HarmonyVerified'
+       *   display name: 'HarmonyInvariantSatisfied'
        */
-      harmonyVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      harmonyInvariantSatisfied: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewDate'
+       *   display name: 'OntologyVerificationState'
        */
-      reviewDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +235,15 @@ export interface SilenWakaiReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewNotes'
+       *   display name: 'ReviewOutcome'
        */
-      reviewNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      reviewOutcome: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewTimestamp'
+       */
+      reviewTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

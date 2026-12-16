@@ -6,71 +6,74 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-wakai")
   (:iri-base "https://itonami.cloud/ns/wakai-mutual-aid#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :wakai-mutual-aid/WakaiMember
     (:extends [:kotoba/Resource])
-    (:implements [:wakai-mutual-aid/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :wakai-mutual-aid/entityId)
-    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/memberName :wakai-mutual-aid/membershipStatus :wakai-mutual-aid/generationTier :wakai-mutual-aid/joinedAt :wakai-mutual-aid/harmonyCompliant])
-    (:invariant "A WakaiMember must satisfy the harmony invariant (harmonyCompliant = true) and cannot hold commercial insurance relationships per Charter §1")
-    (:meaning "governed-entity"))
-
-  (class :wakai-mutual-aid/MutualAidPool
-    (:extends [:kotoba/Resource])
-    (:implements [:wakai-mutual-aid/DomainGovernedArtifact])
-    (:primary-key :wakai-mutual-aid/entityId)
-    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/poolName :wakai-mutual-aid/totalContributed :wakai-mutual-aid/totalDistributed :wakai-mutual-aid/reserveBalance :wakai-mutual-aid/lastUpdated])
-    (:invariant "reserveBalance must never be negative; totalDistributed must never exceed totalContributed plus any approved backstop amounts.")
-    (:meaning "resource-aggregate"))
+    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/memberName :wakai-mutual-aid/registrationDate :wakai-mutual-aid/membershipTier :wakai-mutual-aid/activeStatus :wakai-mutual-aid/contributionEligible])
+    (:invariant "A WakaiMember must be registered with a valid membership tier and active status before any contribution or distribution attestation can refe")
+    (:meaning "governance"))
 
   (class :wakai-mutual-aid/ContributionAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:wakai-mutual-aid/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :wakai-mutual-aid/entityId)
-    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/amount :wakai-mutual-aid/attestedAt :wakai-mutual-aid/verified :wakai-mutual-aid/attestationType])
-    (:invariant "amount must be positive and attestedAt must precede any distribution referencing this contribution.")
-    (:meaning "signed-record"))
+    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/contributingMemberId :wakai-mutual-aid/contributionAmount :wakai-mutual-aid/attestationTimestamp])
+    (:invariant "Every ContributionAttestation must carry a SHA-256 validationDigest that binds VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE execution mod")
+    (:meaning "integrity"))
+
+  (class :wakai-mutual-aid/MutualAidPool
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wakai-mutual-aid/entityId)
+    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/poolName :wakai-mutual-aid/totalContributed :wakai-mutual-aid/totalDistributed :wakai-mutual-aid/poolStateReportTimestamp :wakai-mutual-aid/harmonyInvariantSatisfied])
+    (:invariant "The MutualAidPool harmonyInvariantSatisfied flag must remain true at all times; any distribution that would violate Charter §1.7 anti-indivi")
+    (:meaning "governance"))
 
   (class :wakai-mutual-aid/DistributionAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:wakai-mutual-aid/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :wakai-mutual-aid/entityId)
-    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/amount :wakai-mutual-aid/distributedAt :wakai-mutual-aid/distributionReason :wakai-mutual-aid/approved])
-    (:invariant "approved must be true before distributedAt is set; distributionReason must be a valid enum from the charter-defined categories.")
-    (:meaning "signed-record"))
-
-  (class :wakai-mutual-aid/SilenWakaiReview
-    (:extends [:kotoba/Resource])
-    (:implements [:wakai-mutual-aid/DomainGovernedArtifact])
-    (:primary-key :wakai-mutual-aid/entityId)
-    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/reviewerId :wakai-mutual-aid/reviewDate :wakai-mutual-aid/complianceScore :wakai-mutual-aid/harmonyVerified :wakai-mutual-aid/reviewNotes])
-    (:invariant "complianceScore must be in [0.0, 1.0]; harmonyVerified must be true for the pool to remain in active operational status.")
-    (:meaning "governance-checkpoint"))
+    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/recipientMemberId :wakai-mutual-aid/distributionAmount :wakai-mutual-aid/distributionTimestamp])
+    (:invariant "PublicFundBackstopRequest egressPermitted must be false by default; egress is only permitted under Green-Cross ADR-2608130100 governance app")
+    (:meaning "security"))
 
   (class :wakai-mutual-aid/PublicFundBackstopRequest
     (:extends [:kotoba/Resource])
-    (:implements [:wakai-mutual-aid/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :wakai-mutual-aid/entityId)
-    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/requestedAmount :wakai-mutual-aid/requestDate :wakai-mutual-aid/status :wakai-mutual-aid/justification])
-    (:invariant "requestedAmount must not exceed the difference between totalDistributed and totalContributed; status transitions are pending → approved|deni")
-    (:meaning "escalation-record"))
+    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/requestingPoolId :wakai-mutual-aid/requestedAmount :wakai-mutual-aid/requestTimestamp :wakai-mutual-aid/approvalStatus])
+    (:invariant "Only a SilenWakaiReview with reviewOutcome of 'approved' and harmonyInvariantSatisfied true may authorize distributions exceeding pool reser")
+    (:meaning "governance"))
 
-  (relation :wakai-mutual-aid/memberContribution
+  (class :wakai-mutual-aid/SilenWakaiReview
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wakai-mutual-aid/entityId)
+    (:required [:wakai-mutual-aid/entityId :wakai-mutual-aid/reviewerId :wakai-mutual-aid/reviewTimestamp :wakai-mutual-aid/reviewOutcome :wakai-mutual-aid/harmonyInvariantSatisfied])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governance review record conducted by the silen (elder council) to validate mutual aid operations and harmony invariant compliance."))
+
+  (relation :wakai-mutual-aid/memberContributionAttestation
     (:from :wakai-mutual-aid/WakaiMember)
     (:to :wakai-mutual-aid/ContributionAttestation)
     (:foreign-key :wakai-mutual-aid/entityId))
 
-  (relation :wakai-mutual-aid/poolDistribution
+  (relation :wakai-mutual-aid/poolDistributionAttestation
     (:from :wakai-mutual-aid/MutualAidPool)
     (:to :wakai-mutual-aid/DistributionAttestation)
-    (:foreign-key :wakai-mutual-aid/entityId))
-
-  (relation :wakai-mutual-aid/poolReview
-    (:from :wakai-mutual-aid/MutualAidPool)
-    (:to :wakai-mutual-aid/SilenWakaiReview)
     (:foreign-key :wakai-mutual-aid/entityId))
 
   (relation :wakai-mutual-aid/poolBackstopRequest
@@ -78,39 +81,56 @@
     (:to :wakai-mutual-aid/PublicFundBackstopRequest)
     (:foreign-key :wakai-mutual-aid/entityId))
 
-  (relation :wakai-mutual-aid/memberDistribution
+  (relation :wakai-mutual-aid/reviewCoversPool
+    (:from :wakai-mutual-aid/SilenWakaiReview)
+    (:to :wakai-mutual-aid/MutualAidPool)
+    (:foreign-key :wakai-mutual-aid/entityId))
+
+  (relation :wakai-mutual-aid/memberReceivesDistribution
     (:from :wakai-mutual-aid/WakaiMember)
     (:to :wakai-mutual-aid/DistributionAttestation)
     (:foreign-key :wakai-mutual-aid/entityId))
+
+  (cross-relation :wakai-mutual-aid/wakaiMutualAidToRepositoryAnchor
+    (:from :wakai-mutual-aid/WakaiMember)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :wakai-mutual-aid/repositoryAnchorId))
+
+  (cross-relation :wakai-mutual-aid/wakaiMutualAidToCanonicalParent
+    (:from :wakai-mutual-aid/WakaiMember)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :wakai-mutual-aid/canonicalTargetId))
 
   (action :wakai-mutual-aid/register-wakai-member
     (:target :wakai-mutual-aid/WakaiMember)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new member into the wakai mutual aid society, validating charter eligibility and setting initial membership status."))
+    (:meaning "Registers a new member into the wakai mutual aid society, establishing membership tier and contribution eligibility per Charter §1.7."))
 
   (action :wakai-mutual-aid/attest-contribution
     (:target :wakai-mutual-aid/ContributionAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records a member's contribution to the mutual aid pool with amount verification and pool balance update."))
+    (:meaning "Records a member's contribution to the mutual aid pool with SHA-256 validation digest binding and governed execution mode."))
 
   (action :wakai-mutual-aid/approve-distribution
     (:target :wakai-mutual-aid/DistributionAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Approves a pending distribution from the pool to a member, decrementing reserve balance and enforcing harmony invariant."))
-
-  (action :wakai-mutual-aid/conduct-silen-review
-    (:target :wakai-mutual-aid/SilenWakaiReview)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Initiates and records a governance review of pool operations against charter compliance and harmony invariants."))
+    (:meaning "Approves a distribution from the mutual aid pool to a member, validating harmony invariant and pool reserve sufficiency."))
 
   (action :wakai-mutual-aid/file-backstop-request
     (:target :wakai-mutual-aid/PublicFundBackstopRequest)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Files a request to the toritate accounting layer for public fund backstop when pool reserves fall below operational threshold."))
+    (:meaning "Files a request to the Public Fund (toritate) for backstop coverage when the mutual aid pool reserves are insufficient."))
+
+  (action :wakai-mutual-aid/conduct-silen-review
+    (:target :wakai-mutual-aid/SilenWakaiReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a governance review by the silen elder council to validate mutual aid operations and harmony invariant compliance."))
 
 )

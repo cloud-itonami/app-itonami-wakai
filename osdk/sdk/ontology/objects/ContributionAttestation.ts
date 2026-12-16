@@ -17,17 +17,19 @@ import type {
 
 export namespace ContributionAttestation {
   export type PropertyKeys =
-    | 'amount'
-    | 'attestationType'
-    | 'attestedAt'
+    | 'attestationTimestamp'
+    | 'canonicalTargetId'
+    | 'contributingMemberId'
+    | 'contributionAmount'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verified';
+    | 'validationDigest';
 
   export interface Links {
     readonly contributingMember: $SingleLinkAccessor<WakaiMember>;
@@ -37,21 +39,27 @@ export namespace ContributionAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'Amount'
+     *   display name: 'AttestationTimestamp'
      */
-    readonly amount: $PropType['double'] | undefined;
+    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AttestationType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AttestedAt'
+     *   display name: 'ContributingMemberId'
      */
-    readonly attestedAt: $PropType['timestamp'] | undefined;
+    readonly contributingMemberId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContributionAmount'
+     */
+    readonly contributionAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -85,6 +93,18 @@ export namespace ContributionAttestation {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -94,12 +114,6 @@ export namespace ContributionAttestation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Verified'
-     */
-    readonly verified: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +144,7 @@ export interface ContributionAttestation extends $ObjectTypeDefinition {
     strictProps: ContributionAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ContributionAttestation';
-    description: "A signed attestation record documenting a member's contribution to the mutual aid pool.";
+    description: "A signed attestation record documenting a member's contribution to the mutual aid pool, validated via SHA-256 digest binding.";
     displayName: 'Contribution Attestation';
     icon: {
       type: 'blueprint';
@@ -139,10 +153,10 @@ export interface ContributionAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       contributingMember: $ObjectMetadata.Link<WakaiMember, false>;
@@ -154,21 +168,27 @@ export interface ContributionAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Amount'
+       *   display name: 'AttestationTimestamp'
        */
-      amount: $PropertyDef<'double', 'nullable', 'single'>;
+      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AttestationType'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AttestedAt'
+       *   display name: 'ContributingMemberId'
        */
-      attestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      contributingMemberId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContributionAmount'
+       */
+      contributionAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,6 +222,18 @@ export interface ContributionAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -211,12 +243,6 @@ export interface ContributionAttestation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Verified'
-       */
-      verified: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.ContributionAttestation';
     status: 'ACTIVE';

@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-distribution": {
       "apiName": "approve-distribution",
-      "description": "Approves a pending distribution from the pool to a member, decrementing reserve balance and enforcing harmony invariant.",
+      "description": "Approves a distribution from the mutual aid pool to a member, validating harmony invariant and pool reserve sufficiency.",
       "displayName": "Approve Distribution",
       "operations": [
         {
@@ -11,21 +11,12 @@
         }
       ],
       "parameters": {
-        "amount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Amount",
-          "required": true,
-          "typeClasses": []
-        },
-        "approved": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Approved",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -38,21 +29,21 @@
           "required": true,
           "typeClasses": []
         },
-        "distributedAt": {
+        "distributionAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DistributionAmount",
+          "required": true,
+          "typeClasses": []
+        },
+        "distributionTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "DistributedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "distributionReason": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DistributionReason",
+          "displayName": "DistributionTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -135,6 +126,33 @@
               }
             }
           }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recipientMemberId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RecipientMemberId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
         },
         "updatedAt": {
           "dataType": {
@@ -160,7 +178,7 @@
     },
     "attest-contribution": {
       "apiName": "attest-contribution",
-      "description": "Records a member's contribution to the mutual aid pool with amount verification and pool balance update.",
+      "description": "Records a member's contribution to the mutual aid pool with SHA-256 validation digest binding and governed execution mode.",
       "displayName": "Attest Contribution",
       "operations": [
         {
@@ -169,30 +187,39 @@
         }
       ],
       "parameters": {
-        "amount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Amount",
-          "required": true,
-          "typeClasses": []
-        },
-        "attestationType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AttestationType",
-          "required": false,
-          "typeClasses": []
-        },
-        "attestedAt": {
+        "attestationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AttestedAt",
+          "displayName": "AttestationTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contributingMemberId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContributingMemberId",
+          "required": true,
+          "typeClasses": []
+        },
+        "contributionAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ContributionAmount",
           "required": true,
           "typeClasses": []
         },
@@ -284,6 +311,24 @@
               }
             }
           }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
         },
         "updatedAt": {
           "dataType": {
@@ -302,15 +347,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Verified",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.attest-contribution",
@@ -318,8 +354,8 @@
     },
     "conduct-silen-review": {
       "apiName": "conduct-silen-review",
-      "description": "Initiates and records a governance review of pool operations against charter compliance and harmony invariants.",
-      "displayName": "Conduct Silen Wakai Review",
+      "description": "Initiates a governance review by the silen elder council to validate mutual aid operations and harmony invariant compliance.",
+      "displayName": "Conduct Silen Review",
       "operations": [
         {
           "objectTypeApiName": "SilenWakaiReview",
@@ -327,13 +363,13 @@
         }
       ],
       "parameters": {
-        "complianceScore": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ComplianceScore",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -425,31 +461,49 @@
             }
           }
         },
-        "harmonyVerified": {
+        "harmonyInvariantSatisfied": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "HarmonyVerified",
+          "displayName": "HarmonyInvariantSatisfied",
           "required": false,
           "typeClasses": []
         },
-        "reviewDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ReviewDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "reviewNotes": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewNotes",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewOutcome": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewOutcome",
+          "required": true,
+          "typeClasses": []
+        },
+        "reviewTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReviewTimestamp",
+          "required": true,
           "typeClasses": []
         },
         "reviewerId": {
@@ -485,7 +539,7 @@
     },
     "file-backstop-request": {
       "apiName": "file-backstop-request",
-      "description": "Files a request to the toritate accounting layer for public fund backstop when pool reserves fall below operational threshold.",
+      "description": "Files a request to the Public Fund (toritate) for backstop coverage when the mutual aid pool reserves are insufficient.",
       "displayName": "File Backstop Request",
       "operations": [
         {
@@ -494,6 +548,24 @@
         }
       ],
       "parameters": {
+        "approvalStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ApprovalStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -583,21 +655,30 @@
             }
           }
         },
-        "justification": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Justification",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "requestDate": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requestTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RequestDate",
+          "displayName": "RequestTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -610,12 +691,12 @@
           "required": true,
           "typeClasses": []
         },
-        "status": {
+        "requestingPoolId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "RequestingPoolId",
           "required": true,
           "typeClasses": []
         },
@@ -643,7 +724,7 @@
     },
     "register-wakai-member": {
       "apiName": "register-wakai-member",
-      "description": "Registers a new member into the wakai mutual aid society, validating charter eligibility and setting initial membership status.",
+      "description": "Registers a new member into the wakai mutual aid society, establishing membership tier and contribution eligibility per Charter §1.7.",
       "displayName": "Register Wakai Member",
       "operations": [
         {
@@ -652,6 +733,33 @@
         }
       ],
       "parameters": {
+        "activeStatus": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ActiveStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contributionEligible": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ContributionEligible",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -706,15 +814,6 @@
             }
           }
         },
-        "generationTier": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "GenerationTier",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -750,24 +849,6 @@
             }
           }
         },
-        "harmonyCompliant": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "HarmonyCompliant",
-          "required": false,
-          "typeClasses": []
-        },
-        "joinedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "JoinedAt",
-          "required": false,
-          "typeClasses": []
-        },
         "memberName": {
           "dataType": {
             "type": "string"
@@ -777,13 +858,40 @@
           "required": true,
           "typeClasses": []
         },
-        "membershipStatus": {
+        "membershipTier": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MembershipStatus",
+          "displayName": "MembershipTier",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -811,117 +919,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-wakai under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ContributionAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -934,7 +1034,7 @@
           "cardinality": "ONE",
           "displayName": "contributingMember",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WakaiMember.member-contribution.ContributionAttestation",
+          "linkTypeRid": "ri.WakaiMember.member-contribution-attestation.ContributionAttestation",
           "objectTypeApiName": "WakaiMember",
           "status": "ACTIVE"
         }
@@ -943,7 +1043,7 @@
         "aliases": [],
         "apiName": "ContributionAttestation",
         "datasources": [],
-        "description": "A signed attestation record documenting a member's contribution to the mutual aid pool.",
+        "description": "A signed attestation record documenting a member's contribution to the mutual aid pool, validated via SHA-256 digest binding.",
         "displayName": "Contribution Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -953,36 +1053,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "amount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "Amount",
-            "rid": "ri.ContributionAttestation.amount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "attestationType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AttestationType",
-            "rid": "ri.ContributionAttestation.attestationType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "attestedAt": {
+          "attestationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AttestedAt",
-            "rid": "ri.ContributionAttestation.attestedAt",
+            "displayName": "AttestationTimestamp",
+            "rid": "ri.ContributionAttestation.attestationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ContributionAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contributingMemberId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContributingMemberId",
+            "rid": "ri.ContributionAttestation.contributingMemberId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contributionAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ContributionAmount",
+            "rid": "ri.ContributionAttestation.contributionAmount",
             "status": {
               "type": "active"
             },
@@ -1049,6 +1161,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ContributionAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ContributionAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1072,18 +1208,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Verified",
-            "rid": "ri.ContributionAttestation.verified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ContributionAttestation",
@@ -1095,7 +1219,7 @@
     "DistributionAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1108,16 +1232,16 @@
           "cardinality": "ONE",
           "displayName": "sourcePool",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MutualAidPool.pool-distribution.DistributionAttestation",
+          "linkTypeRid": "ri.MutualAidPool.pool-distribution-attestation.DistributionAttestation",
           "objectTypeApiName": "MutualAidPool",
           "status": "ACTIVE"
         },
         {
-          "apiName": "receivingMember",
+          "apiName": "recipientMember",
           "cardinality": "ONE",
-          "displayName": "receivingMember",
+          "displayName": "recipientMember",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WakaiMember.member-distribution.DistributionAttestation",
+          "linkTypeRid": "ri.WakaiMember.member-receives-distribution.DistributionAttestation",
           "objectTypeApiName": "WakaiMember",
           "status": "ACTIVE"
         }
@@ -1126,7 +1250,7 @@
         "aliases": [],
         "apiName": "DistributionAttestation",
         "datasources": [],
-        "description": "A signed attestation record documenting a distribution from the mutual aid pool to a member.",
+        "description": "A signed attestation record documenting a distribution from the mutual aid pool to a member in need.",
         "displayName": "Distribution Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1136,24 +1260,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "amount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "Amount",
-            "rid": "ri.DistributionAttestation.amount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "approved": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Approved",
-            "rid": "ri.DistributionAttestation.approved",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DistributionAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1172,24 +1284,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "distributedAt": {
+          "distributionAmount": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "DistributedAt",
-            "rid": "ri.DistributionAttestation.distributedAt",
+            "displayName": "DistributionAmount",
+            "rid": "ri.DistributionAttestation.distributionAmount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "distributionReason": {
+          "distributionTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DistributionReason",
-            "rid": "ri.DistributionAttestation.distributionReason",
+            "displayName": "DistributionTimestamp",
+            "rid": "ri.DistributionAttestation.distributionTimestamp",
             "status": {
               "type": "active"
             },
@@ -1244,6 +1356,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DistributionAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recipientMemberId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RecipientMemberId",
+            "rid": "ri.DistributionAttestation.recipientMemberId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DistributionAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1278,7 +1426,7 @@
     "MutualAidPool": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1290,16 +1438,8 @@
           "apiName": "distributions",
           "cardinality": "MANY",
           "displayName": "distributions",
-          "linkTypeRid": "ri.MutualAidPool.pool-distribution.DistributionAttestation",
+          "linkTypeRid": "ri.MutualAidPool.pool-distribution-attestation.DistributionAttestation",
           "objectTypeApiName": "DistributionAttestation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "reviews",
-          "cardinality": "MANY",
-          "displayName": "reviews",
-          "linkTypeRid": "ri.MutualAidPool.pool-review.SilenWakaiReview",
-          "objectTypeApiName": "SilenWakaiReview",
           "status": "ACTIVE"
         },
         {
@@ -1309,13 +1449,22 @@
           "linkTypeRid": "ri.MutualAidPool.pool-backstop-request.PublicFundBackstopRequest",
           "objectTypeApiName": "PublicFundBackstopRequest",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "reviewingRecord",
+          "cardinality": "ONE",
+          "displayName": "reviewingRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SilenWakaiReview.review-covers-pool.MutualAidPool",
+          "objectTypeApiName": "SilenWakaiReview",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "MutualAidPool",
         "datasources": [],
-        "description": "The solidarity pooling fund that aggregates member contributions and governs distribution per Charter §1.7.",
+        "description": "The solidarity pooling fund aggregating member contributions per Charter §1.7, complementing Public Fund member-to-member flow.",
         "displayName": "Mutual Aid Pool",
         "icon": {
           "color": "#2D72D2",
@@ -1325,6 +1474,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MutualAidPool.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1385,12 +1546,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "harmonyInvariantSatisfied": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.MutualAidPool.lastUpdated",
+            "displayName": "HarmonyInvariantSatisfied",
+            "rid": "ri.MutualAidPool.harmonyInvariantSatisfied",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MutualAidPool.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1409,12 +1582,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reserveBalance": {
+          "poolStateReportTimestamp": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "ReserveBalance",
-            "rid": "ri.MutualAidPool.reserveBalance",
+            "displayName": "PoolStateReportTimestamp",
+            "rid": "ri.MutualAidPool.poolStateReportTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MutualAidPool.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1479,7 +1664,7 @@
     "PublicFundBackstopRequest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1501,7 +1686,7 @@
         "aliases": [],
         "apiName": "PublicFundBackstopRequest",
         "datasources": [],
-        "description": "A request from the wakai pool to the toritate accounting layer for public fund backstop when pool reserves are insufficient.",
+        "description": "A request from the wakai mutual aid pool to the Public Fund (toritate) for backstop coverage when pool reserves are insufficient.",
         "displayName": "Public Fund Backstop Request",
         "icon": {
           "color": "#2D72D2",
@@ -1511,6 +1696,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "approvalStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ApprovalStatus",
+            "rid": "ri.PublicFundBackstopRequest.approvalStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublicFundBackstopRequest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1571,24 +1780,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "justification": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Justification",
-            "rid": "ri.PublicFundBackstopRequest.justification",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublicFundBackstopRequest.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requestDate": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublicFundBackstopRequest.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requestTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RequestDate",
-            "rid": "ri.PublicFundBackstopRequest.requestDate",
+            "displayName": "RequestTimestamp",
+            "rid": "ri.PublicFundBackstopRequest.requestTimestamp",
             "status": {
               "type": "active"
             },
@@ -1607,12 +1828,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "requestingPoolId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.PublicFundBackstopRequest.status",
+            "displayName": "RequestingPoolId",
+            "rid": "ri.PublicFundBackstopRequest.requestingPoolId",
             "status": {
               "type": "active"
             },
@@ -1653,7 +1874,7 @@
     "SilenWakaiReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1662,11 +1883,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "reviewedPool",
-          "cardinality": "ONE",
-          "displayName": "reviewedPool",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MutualAidPool.pool-review.SilenWakaiReview",
+          "apiName": "reviewedPools",
+          "cardinality": "MANY",
+          "displayName": "reviewedPools",
+          "linkTypeRid": "ri.SilenWakaiReview.review-covers-pool.MutualAidPool",
           "objectTypeApiName": "MutualAidPool",
           "status": "ACTIVE"
         }
@@ -1675,7 +1895,7 @@
         "aliases": [],
         "apiName": "SilenWakaiReview",
         "datasources": [],
-        "description": "A governance review record for pool operations, ensuring charter compliance and harmony invariant adherence.",
+        "description": "A governance review record conducted by the silen (elder council) to validate mutual aid operations and harmony invariant compliance.",
         "displayName": "Silen Wakai Review",
         "icon": {
           "color": "#2D72D2",
@@ -1685,12 +1905,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "complianceScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ComplianceScore",
-            "rid": "ri.SilenWakaiReview.complianceScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SilenWakaiReview.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1757,36 +1977,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "harmonyVerified": {
+          "harmonyInvariantSatisfied": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "HarmonyVerified",
-            "rid": "ri.SilenWakaiReview.harmonyVerified",
+            "displayName": "HarmonyInvariantSatisfied",
+            "rid": "ri.SilenWakaiReview.harmonyInvariantSatisfied",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ReviewDate",
-            "rid": "ri.SilenWakaiReview.reviewDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reviewNotes": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewNotes",
-            "rid": "ri.SilenWakaiReview.reviewNotes",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SilenWakaiReview.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SilenWakaiReview.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewOutcome": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewOutcome",
+            "rid": "ri.SilenWakaiReview.reviewOutcome",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReviewTimestamp",
+            "rid": "ri.SilenWakaiReview.reviewTimestamp",
             "status": {
               "type": "active"
             },
@@ -1839,7 +2083,7 @@
     "WakaiMember": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1851,7 +2095,7 @@
           "apiName": "contributions",
           "cardinality": "MANY",
           "displayName": "contributions",
-          "linkTypeRid": "ri.WakaiMember.member-contribution.ContributionAttestation",
+          "linkTypeRid": "ri.WakaiMember.member-contribution-attestation.ContributionAttestation",
           "objectTypeApiName": "ContributionAttestation",
           "status": "ACTIVE"
         },
@@ -1859,8 +2103,26 @@
           "apiName": "receivedDistributions",
           "cardinality": "MANY",
           "displayName": "receivedDistributions",
-          "linkTypeRid": "ri.WakaiMember.member-distribution.DistributionAttestation",
+          "linkTypeRid": "ri.WakaiMember.member-receives-distribution.DistributionAttestation",
           "objectTypeApiName": "DistributionAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.wakai-mutual-aid-to-repository-anchor.WakaiMember",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.wakai-mutual-aid-to-canonical-parent.WakaiMember",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1868,7 +2130,7 @@
         "aliases": [],
         "apiName": "WakaiMember",
         "datasources": [],
-        "description": "A registered member of the wakai religious-corp mutual aid society, governed by Charter §1.7 anti-individualism and multi-generation harmony invariants.",
+        "description": "A registered member of the wakai mutual aid society, bound by Charter §1.7 anti-individualism and multi-generation harmony invariants.",
         "displayName": "Wakai Member",
         "icon": {
           "color": "#2D72D2",
@@ -1878,6 +2140,42 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activeStatus": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ActiveStatus",
+            "rid": "ri.WakaiMember.activeStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WakaiMember.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contributionEligible": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ContributionEligible",
+            "rid": "ri.WakaiMember.contributionEligible",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1926,48 +2224,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generationTier": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "GenerationTier",
-            "rid": "ri.WakaiMember.generationTier",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.WakaiMember.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "harmonyCompliant": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "HarmonyCompliant",
-            "rid": "ri.WakaiMember.harmonyCompliant",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "joinedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "JoinedAt",
-            "rid": "ri.WakaiMember.joinedAt",
             "status": {
               "type": "active"
             },
@@ -1986,12 +2248,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "membershipStatus": {
+          "membershipTier": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MembershipStatus",
-            "rid": "ri.WakaiMember.membershipStatus",
+            "displayName": "MembershipTier",
+            "rid": "ri.WakaiMember.membershipTier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WakaiMember.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationDate",
+            "rid": "ri.WakaiMember.registrationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WakaiMember.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2028,54 +2326,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "wakaiMutualAidGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "wakaiMutualAidGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.wakai-mutual-aid-to-repository-anchor.WakaiMember",
+          "objectTypeApiName": "WakaiMember",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "wakaiMutualAidDomainItems",
+          "cardinality": "MANY",
+          "displayName": "wakaiMutualAidDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.wakai-mutual-aid-to-canonical-parent.WakaiMember",
+          "objectTypeApiName": "WakaiMember",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiWakai",
-    "description": "Ontology for a non-profit religious-corp member-to-member solidarity pooling system with charter-governed contribution, distribution, and review workflows.",
-    "displayName": "Wakai Mutual Aid Substrate",
+    "description": "Non-profit religious-corp mutual aid substrate ontology governing member-to-member solidarity pooling, contribution attestation, distribution, and Public Fund backstop flows per Charter §1.7.",
+    "displayName": "Wakai Mutual Aid Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-wakai-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
